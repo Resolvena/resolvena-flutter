@@ -1,6 +1,6 @@
 name: resolvena_flutter
 description: The resolvena AI support messenger for Flutter — full screen, Persian and English, with the signed-in user introduced with proof.
-version: 0.1.0
+version: 0.1.1
 homepage: https://resolvena.com
 repository: https://github.com/Resolvena/resolvena-flutter
 issue_tracker: https://github.com/Resolvena/resolvena-flutter/issues
