@@ -21,8 +21,10 @@ class ResolvenaMessengerController {
   /// Tell the messenger who is signed in, after it has opened.
   ///
   /// This is a claim, the way the web loader's `identify()` is one: a
-  /// proven identity has to be in [ResolvenaOptions.user] when the messenger
-  /// opens, because it travels in the boot request.
+  /// proven identity has to be in [ResolvenaOptions.userToken] (recommended)
+  /// or [ResolvenaOptions.user] when the messenger opens, because it travels
+  /// in the boot request. Claims cannot overwrite fields a JWT already
+  /// verified.
   Future<void> identify(ResolvenaUser user) => _post({
         'source': 'dastyar24-host',
         'type': 'identify',
@@ -54,7 +56,7 @@ class ResolvenaMessengerController {
 ///   options: ResolvenaOptions(
 ///     workspaceKey: 'd24_pk_…',
 ///     locale: ResolvenaLocale.fa,
-///     user: ResolvenaUser(id: 'u_1024', hash: hashFromYourServer, name: 'Sara'),
+///     userToken: jwtFromYourServer,
 ///   ),
 ///   onUnread: (count) => setState(() => unread = count),
 /// );

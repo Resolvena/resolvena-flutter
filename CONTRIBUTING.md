@@ -26,7 +26,7 @@ Bump `version` in `pubspec.yaml`, add the entry to `CHANGELOG.md`, and tag `vX.Y
 
 - **The package carries no UI of the messenger.** It loads one page; the messenger is served by Resolvena. A change to how the messenger looks belongs in Resolvena, not here.
 - **The bridge's names do not change.** The page posts `{source: "dastyar24", …}` and listens for `{source: "dastyar24-host", …}`; those predate the Resolvena brand and are a contract with every site and app that embeds the messenger. The channel is `ResolvenaHost`.
-- **The secret never enters the app.** `ResolvenaUser.hash` is computed on the customer's server. A helper that computed it in Dart would be a helper for shipping the secret in an app bundle.
+- **The secret never enters the app.** `ResolvenaOptions.userToken` (HS256 JWT, recommended) and `ResolvenaUser.hash` (legacy HMAC) are minted on the customer's server. A helper that signed either of them in Dart would be a helper for shipping `identity_secret` in an app bundle.
 - **The WebView is the messenger, not a browser.** Navigation off resolvena's origin is handed to the app, never followed.
 
 ## Reporting a bug
